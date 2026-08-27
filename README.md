@@ -65,14 +65,14 @@ LearnIT is an intelligent adaptive learning platform that personalizes education
 - **CORS** - Cross-origin resource sharing
 
 ### AI Integration
-- **Google Gemini 1.5 Flash** - Content generation and chat assistance
+- **Google Gemini** - Content generation and chat assistance
 - **Custom Recommendation Engine** - Weighted scoring algorithm
 - **Adaptive Learning Paths** - Dynamic content personalization
 
 ## 📚 User Roles & Permissions
 
 ### Super Admin
-- **Full system control** - Cannot be suspended or deleted
+- Full system control - cannot be suspended or deleted
 - Create/manage both admin and student accounts
 - Access all administrative features
 - Manage lessons, courses, and content
@@ -83,7 +83,7 @@ LearnIT is an intelligent adaptive learning platform that personalizes education
 - Suspend/activate student accounts
 - Manage lessons and courses
 - View user progress and analytics
-- **Cannot** create other admins or modify super admin
+- Cannot create other admins or modify super admin
 
 ### Student
 - Access personalized dashboard
@@ -94,185 +94,14 @@ LearnIT is an intelligent adaptive learning platform that personalizes education
 
 ## 🎓 Recommendation Engine
 
-LearnIT uses a sophisticated weighted scoring algorithm to generate personalized recommendations:
+LearnIT uses a weighted scoring algorithm to generate personalized recommendations:
 
-### Algorithm Components
+- **Gap Relevance (50%)** - Addresses your learning needs
+- **Difficulty Match (20%)** - Appropriate for your skill level
+- **Popularity (15%)** - Community engagement metrics
+- **Rating (15%)** - User satisfaction scores
 
-1. **Mastery Tracking** - Analyzes completed lessons to determine proficiency in each topic
-2. **Gap Analysis** - Identifies knowledge gaps between current level and learning goals
-3. **Prerequisite Validation** - Ensures recommended lessons align with current knowledge
-4. **Multi-Factor Scoring**:
-   - **Gap Relevance (50%)** - Addresses your learning needs
-   - **Difficulty Match (20%)** - Appropriate for your skill level
-   - **Popularity (15%)** - Community engagement metrics
-   - **Rating (15%)** - User satisfaction scores
-
-### Customization
-
-Administrators can fine-tune the recommendation algorithm by adjusting weights in `backend/lib/recommendationEngine.js`:
-
-```javascript
-const WEIGHTS = {
-  GAP_RELEVANCE: 0.5,
-  DIFFICULTY_MATCH: 0.2,
-  POPULARITY: 0.15,
-  RATING: 0.15
-};
-```
-
-## 🔌 API Endpoints Overview
-
-### Authentication (`/api/auth`)
-- Register, Login, Verify Token
-- Profile Management, Password Change
-- Password Reset with OTP
-
-### Lessons (`/api/lessons`)
-- Get All Lessons, Get Lesson by ID
-- AI-Generated Personalized Lessons
-- Custom Lesson CRUD Operations
-- Learning Directory Management
-
-### Progress (`/api/progress`)
-- Track Lesson Progress & Completion
-- Activity Heatmap & Weekly Stats
-- Personal Learning Lists
-- Collection Management
-
-### Quizzes (`/api/quiz`)
-- Assessment Quiz Generation
-- Lesson-Specific Quizzes
-- Quiz Submission & Scoring
-
-### Recommendations (`/api/recommendations`)
-- Personalized Learning Paths
-- Refresh Recommendations
-
-### Skill Trees (`/api/skill-tree`)
-- Personalized Skill Tree Generation
-- Default Skill Tree Templates
-- Skill Tree History
-
-### Goals (`/api/goals`)
-- CRUD Operations for Learning Goals
-- Goal Progress Tracking
-- Goal Statistics
-
-### Gamification (`/api/gamification`)
-- XP & Level Stats
-- Streak Management
-- Leaderboard Rankings
-- Badge System
-
-### Forum (`/api/forum`)
-- Posts & Comments CRUD
-- Voting System
-- Answer Acceptance
-- Category Management
-
-### Chat (`/api/chat`)
-- AI ChatBot Interactions
-- Session Management
-- Chat History
-
-### Certificates (`/api/certificates`)
-- Generate Certificates
-- View & Verify Certificates
-
-### Notifications (`/api/notifications`)
-- Real-time Notifications
-- Read/Unread Management
-- Notification Preferences
-
-### Notes (`/api/notes`)
-- Lesson Notes CRUD
-- Bookmark Management
-
-### Analytics (`/api/analytics`)
-- Learning Patterns Analysis
-- Performance Insights
-
-### Admin (`/api/admin`)
-- User Management (CRUD, Suspend, Bulk Actions)
-- System Stats & Health
-- Platform Analytics
-
-**See [backend/README.md](backend/README.md) for detailed endpoint documentation.**
-
-## 📁 Project Structure
-
-```
-LearnIT/
-├── frontend/
-│   ├── src/
-│   │   ├── assets/              # Static assets and images
-│   │   ├── components/          # Reusable UI components
-│   │   │   ├── NavBar.jsx
-│   │   │   ├── ChatBot.jsx
-│   │   │   ├── XPBar.jsx
-│   │   │   ├── StreakCounter.jsx
-│   │   │   ├── BadgeDisplay.jsx
-│   │   │   └── ...
-│   │   ├── context/             # React Context providers
-│   │   │   ├── AuthContext.jsx
-│   │   │   └── GamificationContext.jsx
-│   │   ├── lib/                 # API client and utilities
-│   │   │   └── api.js
-│   │   ├── pages/               # Route components
-│   │   │   ├── Dashboard.jsx
-│   │   │   ├── LessonView.jsx
-│   │   │   ├── SkillTreePage.jsx
-│   │   │   ├── ForumPage.jsx
-│   │   │   ├── AdminDashboard.jsx
-│   │   │   └── ...
-│   │   ├── App.jsx              # Main app with routing
-│   │   └── main.jsx             # React entry point
-│   └── package.json
-│
-└── backend/
-    ├── controllers/             # Request handlers
-    │   ├── authController.js
-    │   ├── lessonController.js
-    │   ├── chatController.js
-    │   ├── gamificationController.js
-    │   └── ...
-    ├── models/                  # MongoDB schemas
-    │   ├── User.js
-    │   ├── Lesson.js
-    │   ├── Progress.js
-    │   ├── SkillTree.js
-    │   └── ...
-    ├── routes/                  # API routes
-    ├── middleware/              # Auth & validation
-    │   └── auth.js
-    ├── lib/                     # Core services
-    │   ├── db.js
-    │   ├── geminiService.js
-    │   └── recommendationEngine.js
-    ├── server.js                # Express server
-    └── package.json
-```
-
-## 🔒 Security Features
-
-- **JWT Authentication** - Secure token-based authentication
-- **Password Hashing** - bcrypt with salt rounds
-- **Protected Routes** - Middleware-based authorization
-- **Role-Based Access Control** - Super Admin, Admin, Student roles
-- **Super Admin Protection** - Immutable first user with full privileges
-- **Account Suspension** - Prevent login without data deletion
-- **CORS Configuration** - Controlled cross-origin requests
-- **Input Validation** - Sanitization and validation of user inputs
-
-## 🎨 UI/UX Features
-
-- **Responsive Design** - Mobile, tablet, and desktop optimized
-- **Modern UI** - TailwindCSS v4 with custom design system
-- **Smooth Animations** - Framer Motion powered transitions
-- **Loading States** - Clear feedback during async operations
-- **Error Handling** - User-friendly error messages
-- **Toast Notifications** - Real-time feedback for user actions
-- **Interactive Components** - Engaging user interface elements
+Weights can be tuned in `backend/lib/recommendationEngine.js`.
 
 ## 🚀 Getting Started
 
@@ -283,33 +112,32 @@ LearnIT/
 
 ### Installation
 
-1. **Clone the repository**
+1. Clone the repository
 ```bash
-git clone https://github.com/mjpriyanshu/LearnIT.git
-cd LearnIT
+git clone https://github.com/ayush-jangid-web/HCL-project.git
+cd HCL-project
 ```
 
-2. **Backend Setup**
+2. Backend Setup
 ```bash
 cd backend
 npm install
 ```
 
-Create `.env` file:
+Create a `.env` file inside `backend/`:
 ```env
-MONGO_URI=your_mongodb_connection_string
+MONGODB_URI=your_mongodb_connection_string
 JWT_SECRET=your_jwt_secret
-PORT=5000
+PORT=3000
 GEMINI_API_KEY=your_gemini_api_key
 ```
 
 Start backend:
 ```bash
-npm run dev  # Development
-npm start    # Production
+npm run dev
 ```
 
-3. **Frontend Setup**
+3. Frontend Setup
 ```bash
 cd frontend
 npm install
@@ -322,32 +150,10 @@ Access the application at `http://localhost:5173`
 - First registered user automatically becomes Super Admin
 - Super Admin can create additional admins and students
 
-## 📖 Documentation
-
-- **[Backend API Documentation](backend/README.md)** - Complete API reference
-- **[Frontend Guide](frontend/README.md)** - Component and feature overview
-- **[Dynamic Learning Guide](DYNAMIC_LEARNING.md)** - AI features documentation
-
-## 🤝 Contributing
-
-We welcome contributions! To contribute:
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
-
-Please ensure your code follows the existing style and includes appropriate tests.
-
-
 ## 📧 Contact & Support
 
-- **GitHub**: [@mjpriyanshu](https://github.com/mjpriyanshu)
-- **Issues**: [GitHub Issues](https://github.com/mjpriyanshu/Learnit/issues)
+- **Issues**: [GitHub Issues](https://github.com/ayush-jangid-web/HCL-project/issues)
 
 ---
 
-**Built with ❤️ using the MERN stack** | © 2025 LearnIT
-#   H C L - p r o j e c t  
- 
+**Built with ❤️ using the MERN stack**
